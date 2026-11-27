@@ -14,7 +14,10 @@ export function UserInfo({
     return (
         <>
             <Avatar className="h-8 w-8 overflow-hidden rounded-full">
-                <AvatarImage src={user.avatar} alt={user.name} />
+                <AvatarImage
+                    src={user.avatar_url ?? user.avatar}
+                    alt={user.name}
+                />
                 <AvatarFallback className="rounded-lg bg-muted text-foreground dark:bg-muted-foreground/25 dark:text-white">
                     {getInitials(user.name)}
                 </AvatarFallback>

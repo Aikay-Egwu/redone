@@ -4,9 +4,11 @@ import ProfileController from '@/actions/App/Http/Controllers/Settings/ProfileCo
 import DeleteUser from '@/components/delete-user';
 import Heading from '@/components/heading';
 import InputError from '@/components/input-error';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { useInitials } from '@/hooks/use-initials';
 import { edit } from '@/routes/profile';
 import type { Auth } from '@/types';
 import { send } from '@/routes/verification';
@@ -14,6 +16,12 @@ import { send } from '@/routes/verification';
 type PageProps = {
     auth: Auth;
 };
+
+const GENDERS: { value: string; label: string }[] = [
+    { value: 'male', label: 'Male' },
+    { value: 'female', label: 'Female' },
+    { value: 'others', label: 'Others' },
+];
 
 export default function Profile({
     mustVerifyEmail,
@@ -23,6 +31,7 @@ export default function Profile({
     status?: string;
 }) {
     const { auth } = usePage<PageProps>().props;
+    const getInitials = useInitials();
 
     return (
         <>
@@ -34,7 +43,7 @@ export default function Profile({
                 <Heading
                     variant="small"
                     title="Profile"
-                    description="Update your name and email address"
+                    description="Update your name, contact details and photo"
                 />
 
                 <Form
@@ -46,6 +55,45 @@ export default function Profile({
                 >
                     {({ processing, errors }) => (
                         <>
+                            <div className="flex items-center gap-4">
+                                <Avatar className="h-16 w-16 overflow-hidden rounded-full">
+                                    <AvatarImage
+                                        src={
+                                            auth.user.avatar_url ??
+                                            auth.user.avatar
+                                        }
+                                        alt={auth.user.name}
+                                    />
+                                    <AvatarFallback className="rounded-lg bg-muted text-foreground dark:bg-muted-foreground/25 dark:text-white">
+                                        {getInitials(auth.user.name)}
+                                    </AvatarFallback>
+                                </Avatar>
+
+                                <div className="grid flex-1 gap-2">
+                                    <Label htmlFor="avatar">
+                                        Profile photo
+                                    </Label>
+
+                                    <Input
+                                        id="avatar"
+                                        name="avatar"
+                                        type="file"
+                                        accept="image/jpeg,image/png,image/webp"
+                                        className="mt-1 block w-full text-sm"
+                                    />
+
+                                    <p className="text-xs text-muted-foreground">
+                                        JPG, PNG or WebP up to 2 MB. Saved with
+                                        the rest of your profile.
+                                    </p>
+
+                                    <InputError
+                                        className="mt-2"
+                                        message={errors.avatar}
+                                    />
+                                </div>
+                            </div>
+
                             <div className="grid gap-2">
                                 <Label htmlFor="name">Name</Label>
 
@@ -82,6 +130,51 @@ export default function Profile({
                                 <InputError
                                     className="mt-2"
                                     message={errors.email}
+                                />
+                            </div>
+
+                            <div className="grid gap-2">
+                                <Label htmlFor="phone">Phone</Label>
+
+                                <Input
+                                    id="phone"
+                                    type="tel"
+                                    className="mt-1 block w-full"
+                                    defaultValue={auth.user.phone ?? ''}
+                                    name="phone"
+                                    autoComplete="tel"
+                                    placeholder="+1 555 0100"
+                                />
+
+                                <InputError
+                                    className="mt-2"
+                                    message={errors.phone}
+                                />
+                            </div>
+
+                            <div className="grid gap-2">
+                                <Label htmlFor="gender">Gender</Label>
+
+                                <select
+                                    id="gender"
+                                    name="gender"
+                                    defaultValue={auth.user.gender ?? ''}
+                                    className="mt-1 block w-full rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground focus:border-primary focus:ring-2 focus:ring-primary/15 focus:outline-none"
+                                >
+                                    <option value="">Prefer not to say</option>
+                                    {GENDERS.map((gender) => (
+                                        <option
+                                            key={gender.value}
+                                            value={gender.value}
+                                        >
+                                            {gender.label}
+                                        </option>
+                                    ))}
+                                </select>
+
+                                <InputError
+                                    className="mt-2"
+                                    message={errors.gender}
                                 />
                             </div>
 

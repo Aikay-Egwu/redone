@@ -1,8 +1,13 @@
+export type Gender = 'male' | 'female' | 'others';
+
 export type User = {
     id: number;
     name: string;
     email: string;
+    phone: string | null;
+    gender: Gender | null;
     avatar?: string;
+    avatar_url: string | null;
     email_verified_at: string | null;
     two_factor_enabled?: boolean;
     created_at: string;

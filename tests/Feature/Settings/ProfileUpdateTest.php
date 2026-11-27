@@ -2,6 +2,8 @@
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 
 uses(RefreshDatabase::class);
 
@@ -34,6 +36,100 @@ test('profile information can be updated', function () {
     expect($user->name)->toBe('Test User');
     expect($user->email)->toBe('test@example.com');
     expect($user->email_verified_at)->toBeNull();
+});
+
+test('phone and gender can be updated', function () {
+    $user = User::factory()->create();
+
+    $response = $this
+        ->actingAs($user)
+        ->patch(route('profile.update'), [
+            'name' => $user->name,
+            'email' => $user->email,
+            'phone' => '+234 801 234 5678',
+            'gender' => 'others',
+        ]);
+
+    $response
+        ->assertSessionHasNoErrors()
+        ->assertRedirect(route('profile.edit'));
+
+    $user->refresh();
+
+    expect($user->phone)->toBe('+234 801 234 5678');
+    expect($user->gender)->toBe('others');
+});
+
+test('gender must be one of the offered options', function () {
+    $user = User::factory()->create();
+
+    $response = $this
+        ->actingAs($user)
+        ->from(route('profile.edit'))
+        ->patch(route('profile.update'), [
+            'name' => $user->name,
+            'email' => $user->email,
+            'gender' => 'unknown',
+        ]);
+
+    $response
+        ->assertSessionHasErrors('gender')
+        ->assertRedirect(route('profile.edit'));
+});
+
+test('a profile photo can be uploaded', function () {
+    Storage::fake('public');
+
+    $user = User::factory()->create();
+
+    $this
+        ->actingAs($user)
+        ->patch(route('profile.update'), [
+            'name' => $user->name,
+            'email' => $user->email,
+            'avatar' => UploadedFile::fake()->image('me.jpg', 200, 200),
+        ])
+        ->assertSessionHasNoErrors();
+
+    $user->refresh();
+
+    expect($user->avatar_path)->not->toBeNull();
+    expect($user->avatar_url)->toContain('storage/');
+    Storage::disk('public')->assertExists($user->avatar_path);
+});
+
+test('uploading a new photo removes the previous one', function () {
+    Storage::fake('public');
+
+    $user = User::factory()->create();
+
+    $this
+        ->actingAs($user)
+        ->patch(route('profile.update'), [
+            'name' => $user->name,
+            'email' => $user->email,
+            'avatar' => UploadedFile::fake()->image('first.jpg', 200, 200),
+        ])
+        ->assertSessionHasNoErrors();
+
+    $previous = $user->refresh()->avatar_path;
+
+    expect($previous)->not->toBeNull();
+
+    $this
+        ->actingAs($user)
+        ->patch(route('profile.update'), [
+            'name' => $user->name,
+            'email' => $user->email,
+            'avatar' => UploadedFile::fake()->image('second.jpg', 200, 200),
+        ])
+        ->assertSessionHasNoErrors();
+
+    $current = $user->refresh()->avatar_path;
+
+    expect($current)->not->toBe($previous);
+    Storage::disk('public')->assertMissing($previous);
+    Storage::disk('public')->assertExists($current);
 });
 
 test('email is stored in lowercase so the user can still log in', function () {

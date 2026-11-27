@@ -1,0 +1,246 @@
+name: Deploy to Production
+
+# Production deployment to a Plesk (Ubuntu) subscription over SSH.
+#
+# Deploys automatically once CI succeeds on main, or manually via
+# "Run workflow".
+#
+# Required repository (or `production` environment) variables:
+#   SSH_HOST        - server hostname or IP
+#   SSH_USER        - Plesk subscription system user (not root)
+#   SSH_PORT        - SSH port (defaults to 22)
+#   DEPLOY_PATH     - absolute app path, e.g.
+#                     /var/www/vhosts/example.com/httpdocs/laravel
+#   PHP_BIN         - Plesk PHP CLI, e.g. /opt/plesk/php/8.3/bin/php (default)
+#   DEPLOY_URL      - optional, e.g. https://example.com (enables health check)
+#   RELOAD_COMMAND  - optional, e.g. "sudo systemctl reload plesk-php83-fpm"
+#
+# Required secrets:
+#   SSH_PRIVATE_KEY - private key for SSH_USER
+#   SSH_KNOWN_HOSTS - optional; if unset, the host key is read with ssh-keyscan
+#
+# Requirements on the Plesk server:
+#   - SSH access enabled for the subscription user, with the deploy key added.
+#   - DEPLOY_PATH provisioned with a production .env (APP_KEY, APP_URL, DB_*).
+#   - DEPLOY_PATH is a dedicated app directory, not Plesk-managed httpdocs
+#     itself (the workflow uses rsync --delete).
+#   - Domain document root pointed at ${DEPLOY_PATH}/public in Plesk.
+#   - Plesk PHP has the extensions required by composer.json (mbstring,
+#     openssl, pdo_mysql/pdo_pgsql, tokenizer, xml, ctype, fileinfo, bcmath).
+#   - rsync installed; storage/ and bootstrap/cache/ writable by the subscription
+#     user.
+#   - Plesk PHP version matching PHP_BIN (CI builds with PHP 8.3).
+on:
+  workflow_run:
+    workflows: ['CI']
+    types:
+      - completed
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Git ref (branch, tag or commit SHA) to deploy
+        required: true
+        default: main
+
+permissions:
+  contents: read
+
+# Never run two production deployments at once, and never cancel one midway.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+env:
+  SSH_HOST: ${{ vars.SSH_HOST }}
+  SSH_USER: ${{ vars.SSH_USER }}
+  SSH_PORT: ${{ vars.SSH_PORT || '22' }}
+  DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
+  PHP_BIN: ${{ vars.PHP_BIN || '/opt/plesk/php/8.3/bin/php' }}
+  DEPLOY_URL: ${{ vars.DEPLOY_URL }}
+  RELOAD_COMMAND: ${{ vars.RELOAD_COMMAND }}
+
+jobs:
+  deploy:
+    name: Deploy
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_branch == 'main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: production
+      url: ${{ vars.DEPLOY_URL }}
+
+    steps:
+      - name: Verify deployment configuration
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+        run: |
+          set -euo pipefail
+          : "${SSH_HOST:?Set the SSH_HOST repository/environment variable}"
+          : "${SSH_USER:?Set the SSH_USER repository/environment variable}"
+          : "${DEPLOY_PATH:?Set the DEPLOY_PATH repository/environment variable}"
+          if [ -z "${SSH_PRIVATE_KEY:-}" ]; then
+            echo "Set the SSH_PRIVATE_KEY repository/environment secret" >&2
+            exit 1
+          fi
+
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Deploy the exact commit that CI validated, or the requested ref.
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.ref || github.event.workflow_run.head_sha }}
+          persist-credentials: false
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2.40.0
+        with:
+          php-version: '8.3'
+          tools: composer:v2
+          coverage: none
+          extensions: mbstring, intl, bcmath, zip, pdo_sqlite, sqlite3
+
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Cache Composer packages
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: |
+            ~/.cache/composer
+            ~/.composer/cache
+          key: composer-${{ runner.os }}-php-8.3-${{ hashFiles('composer.lock') }}
+          restore-keys: |
+            composer-${{ runner.os }}-php-8.3-
+
+      - name: Prepare environment for build
+        run: cp .env.example .env
+
+      - name: Install production dependencies
+        run: composer install --no-dev --no-interaction --prefer-dist --no-progress --optimize-autoloader
+
+      - name: Generate application key for build
+        run: php artisan key:generate
+
+      - name: Build frontend assets
+        run: |
+          npm ci
+          npm run build
+
+      - name: Configure SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          install -m 700 -d ~/.ssh
+
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+
+          if [ -n "${SSH_KNOWN_HOSTS:-}" ]; then
+            printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          else
+            ssh-keyscan -p "$SSH_PORT" -H "$SSH_HOST" > ~/.ssh/known_hosts
+          fi
+          chmod 600 ~/.ssh/known_hosts
+
+          cat > ~/.ssh/config <<EOF
+          Host deploy-target
+            HostName $SSH_HOST
+            User $SSH_USER
+            Port $SSH_PORT
+            IdentityFile ~/.ssh/deploy_key
+            IdentitiesOnly yes
+            StrictHostKeyChecking yes
+          EOF
+          chmod 600 ~/.ssh/config
+
+      # Upload the built application. Plesk- and server-owned paths (.env,
+      # storage, public/storage, ACME challenges) are excluded so they survive
+      # --delete.
+      - name: Upload release
+        run: |
+          set -euo pipefail
+          rsync -rlptz --delete --no-owner --no-group \
+            --exclude='.git/' \
+            --exclude='.github/' \
+            --exclude='.agents/' \
+            --exclude='.zed/' \
+            --exclude='node_modules/' \
+            --exclude='tests/' \
+            --exclude='.env' \
+            --exclude='.env.*' \
+            --exclude='storage/' \
+            --exclude='public/storage' \
+            --exclude='public/hot' \
+            --exclude='.well-known/' \
+            --exclude='bootstrap/cache/*.php' \
+            --exclude='database/*.sqlite' \
+            --exclude='.phpunit.cache/' \
+            --exclude='phpunit.xml' \
+            --exclude='phpstan.neon' \
+            --exclude='pint.json' \
+            ./ "deploy-target:${DEPLOY_PATH}/"
+
+      - name: Run post-deploy tasks
+        run: |
+          ssh deploy-target bash -s <<EOF
+          set -euo pipefail
+          cd "${DEPLOY_PATH}"
+
+          PHP_BIN="${PHP_BIN}"
+          if [ ! -x "$PHP_BIN" ]; then
+            echo "PHP CLI not found at $PHP_BIN. Set the PHP_BIN variable to the Plesk PHP binary, e.g. /opt/plesk/php/8.3/bin/php." >&2
+            exit 1
+          fi
+
+          if [ ! -f public/index.php ]; then
+            echo "public/index.php is missing in ${DEPLOY_PATH}. Set the Plesk document root to ${DEPLOY_PATH}/public." >&2
+            exit 1
+          fi
+
+          mkdir -p \
+            storage/app/public \
+            storage/framework/cache/data \
+            storage/framework/sessions \
+            storage/framework/views \
+            storage/logs \
+            bootstrap/cache
+
+          "$PHP_BIN" artisan down --retry=15 || true
+          trap '"$PHP_BIN" artisan up' EXIT
+
+          "$PHP_BIN" artisan optimize:clear
+          "$PHP_BIN" artisan migrate --force
+          "$PHP_BIN" artisan storage:link || true
+          "$PHP_BIN" artisan optimize
+          "$PHP_BIN" artisan queue:restart
+          EOF
+
+      # Optional: e.g. "sudo systemctl reload plesk-php83-fpm" on Plesk.
+      - name: Reload services
+        if: vars.RELOAD_COMMAND != ''
+        run: ssh deploy-target "$RELOAD_COMMAND"
+
+      - name: Health check
+        if: vars.DEPLOY_URL != ''
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 12); do
+            if curl -fsS --max-time 10 "${DEPLOY_URL}/up" > /dev/null; then
+              echo "Application is healthy."
+              exit 0
+            fi
+            echo "Attempt ${attempt}/12: application not healthy yet, retrying..."
+            sleep 5
+          done
+          echo "Health check failed: ${DEPLOY_URL}/up is not responding." >&2
+          exit 1
