@@ -1,0 +1,7 @@
+<svg width="1024" height="1024" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>Redone app icon</title>
+  <rect x="0" y="0" width="32" height="32" fill="#18181B"/>
+  <rect x="8.8" y="8.4" width="6.2" height="6.2" rx="1.9" fill="#6366F1"/>
+  <rect x="16.9" y="8.4" width="7" height="6.2" rx="1.9" fill="#FFFFFF"/>
+  <path d="M9.6 19.9L12.2 22.4L17 17.2" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

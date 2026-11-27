@@ -1,0 +1,373 @@
+{
+    "schemaVersion": 2,
+    "generatedAt": "2026-11-27T02:10:00Z",
+    "title": "Design System: Redone",
+    "extensions": {
+        "colorMeta": {
+            "indigo": {
+                "role": "primary",
+                "displayName": "Electric Indigo",
+                "canonical": "oklch(0.511 0.23 277)",
+                "darkCanonical": "oklch(0.55 0.21 277)",
+                "tonalRamp": [
+                    "oklch(0.18 0.06 277)",
+                    "oklch(0.26 0.1 277)",
+                    "oklch(0.36 0.16 277)",
+                    "oklch(0.511 0.23 277)",
+                    "oklch(0.64 0.19 277)",
+                    "oklch(0.76 0.13 277)",
+                    "oklch(0.87 0.07 277)",
+                    "oklch(0.95 0.03 277)"
+                ]
+            },
+            "canvas": {
+                "role": "neutral",
+                "displayName": "Warm Slate Canvas",
+                "canonical": "oklch(0.985 0 0)",
+                "darkCanonical": "oklch(0.12 0.005 285.823)",
+                "tonalRamp": [
+                    "oklch(0.14 0.005 285.823)",
+                    "oklch(0.25 0.005 285.823)",
+                    "oklch(0.38 0.004 285.823)",
+                    "oklch(0.52 0.004 285.823)",
+                    "oklch(0.66 0.003 285.823)",
+                    "oklch(0.79 0.003 285.823)",
+                    "oklch(0.9 0.002 285.823)",
+                    "oklch(0.985 0 0)"
+                ]
+            },
+            "ink": {
+                "role": "neutral",
+                "displayName": "Graphite Ink",
+                "canonical": "oklch(0.141 0.005 285.823)",
+                "darkCanonical": "oklch(0.96 0.003 286.375)",
+                "tonalRamp": [
+                    "oklch(0.141 0.005 285.823)",
+                    "oklch(0.24 0.005 285.823)",
+                    "oklch(0.37 0.004 285.823)",
+                    "oklch(0.51 0.004 285.823)",
+                    "oklch(0.65 0.003 285.823)",
+                    "oklch(0.78 0.003 285.823)",
+                    "oklch(0.89 0.002 285.823)",
+                    "oklch(0.96 0.003 286.375)"
+                ]
+            },
+            "hairline": {
+                "role": "neutral",
+                "displayName": "Hairline Zinc",
+                "canonical": "oklch(0.92 0.004 286.32)",
+                "darkCanonical": "oklch(0.25 0.006 286.033)",
+                "tonalRamp": [
+                    "oklch(0.15 0.004 286.033)",
+                    "oklch(0.25 0.006 286.033)",
+                    "oklch(0.4 0.005 286.033)",
+                    "oklch(0.55 0.004 286.033)",
+                    "oklch(0.7 0.004 286.033)",
+                    "oklch(0.82 0.004 286.32)",
+                    "oklch(0.92 0.004 286.32)",
+                    "oklch(0.97 0.002 286.32)"
+                ]
+            },
+            "emerald": {
+                "role": "secondary",
+                "displayName": "Completion Emerald",
+                "canonical": "oklch(0.596 0.145 163.225)",
+                "darkCanonical": "oklch(0.696 0.17 162.48)",
+                "tonalRamp": [
+                    "oklch(0.18 0.04 163)",
+                    "oklch(0.27 0.07 163)",
+                    "oklch(0.38 0.11 163)",
+                    "oklch(0.596 0.145 163.225)",
+                    "oklch(0.7 0.16 163)",
+                    "oklch(0.8 0.13 163)",
+                    "oklch(0.89 0.08 163)",
+                    "oklch(0.96 0.04 163)"
+                ]
+            },
+            "priority-high": {
+                "role": "tertiary",
+                "displayName": "Warm Amber Surface",
+                "canonical": "oklch(0.987 0.022 95.277)",
+                "darkCanonical": "oklch(0.279 0.077 45.635)",
+                "tonalRamp": [
+                    "oklch(0.18 0.03 70)",
+                    "oklch(0.279 0.077 45.635)",
+                    "oklch(0.45 0.11 60)",
+                    "oklch(0.62 0.14 65)",
+                    "oklch(0.769 0.188 70.08)",
+                    "oklch(0.87 0.16 80)",
+                    "oklch(0.94 0.08 90)",
+                    "oklch(0.987 0.022 95.277)"
+                ]
+            },
+            "priority-urgent": {
+                "role": "tertiary",
+                "displayName": "Blocker Rose Surface",
+                "canonical": "oklch(0.969 0.015 12.422)",
+                "darkCanonical": "oklch(0.271 0.105 12.094)",
+                "tonalRamp": [
+                    "oklch(0.17 0.05 17)",
+                    "oklch(0.271 0.105 12.094)",
+                    "oklch(0.4 0.16 15)",
+                    "oklch(0.55 0.21 16)",
+                    "oklch(0.645 0.246 16.439)",
+                    "oklch(0.78 0.15 14)",
+                    "oklch(0.9 0.07 12)",
+                    "oklch(0.969 0.015 12.422)"
+                ]
+            },
+            "priority-low": {
+                "role": "tertiary",
+                "displayName": "Muted Slate Surface",
+                "canonical": "oklch(0.968 0.007 247.896)",
+                "darkCanonical": "oklch(0.279 0.041 260.031)",
+                "tonalRamp": [
+                    "oklch(0.18 0.02 257)",
+                    "oklch(0.279 0.041 260.031)",
+                    "oklch(0.42 0.04 257)",
+                    "oklch(0.554 0.046 257.417)",
+                    "oklch(0.7 0.04 256.788)",
+                    "oklch(0.82 0.02 252)",
+                    "oklch(0.9 0.012 250)",
+                    "oklch(0.968 0.007 247.896)"
+                ]
+            },
+            "status-progress": {
+                "role": "tertiary",
+                "displayName": "In-Progress Indigo",
+                "canonical": "oklch(0.511 0.23 277)",
+                "darkCanonical": "oklch(0.673 0.182 276.935)"
+            },
+            "status-review": {
+                "role": "tertiary",
+                "displayName": "In-Review Amber",
+                "canonical": "oklch(0.769 0.188 70.08)",
+                "darkCanonical": "oklch(0.828 0.189 84.429)"
+            },
+            "status-done": {
+                "role": "tertiary",
+                "displayName": "Done Emerald",
+                "canonical": "oklch(0.596 0.145 163.225)",
+                "darkCanonical": "oklch(0.765 0.177 163.223)"
+            },
+            "workspace-cyan": {
+                "role": "tertiary",
+                "displayName": "Workspace Cyan",
+                "canonical": "oklch(0.715 0.143 215.221)",
+                "darkCanonical": "oklch(0.789 0.154 211.53)"
+            },
+            "workspace-violet": {
+                "role": "tertiary",
+                "displayName": "Workspace Violet",
+                "canonical": "oklch(0.606 0.25 292.717)",
+                "darkCanonical": "oklch(0.702 0.183 293.541)"
+            }
+        },
+        "typographyMeta": {
+            "display": {
+                "displayName": "Display",
+                "purpose": "Welcome headline only; two short lines, balanced, max seven words each."
+            },
+            "headline": {
+                "displayName": "Headline",
+                "purpose": "The dashboard's single hero figure — today's open task count."
+            },
+            "title": {
+                "displayName": "Page Title",
+                "purpose": "One h1 per page: Tasks, My Day, Reports, organisation and project names."
+            },
+            "wordmark": {
+                "displayName": "Wordmark",
+                "purpose": "The product name beside the mark in the sidebar and welcome header only; never a page heading."
+            },
+            "body": {
+                "displayName": "Body",
+                "purpose": "Task titles, descriptions and sheet prose; cap reading columns at 52-65ch."
+            },
+            "label": {
+                "displayName": "Label / Numeral",
+                "purpose": "Column headers, counts, timestamps, tab counts. 11px is the hard floor."
+            }
+        },
+        "shadows": [
+            {
+                "name": "whisper",
+                "value": "0 1px 2px rgb(0 0 0 / 0.05)",
+                "purpose": "Task cards, quick-add bar, buttons, the active segment of a view switcher."
+            },
+            {
+                "name": "panel",
+                "value": "0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)",
+                "purpose": "Cards that group other cards; never the sole definition of an edge."
+            },
+            {
+                "name": "overlay",
+                "value": "0 10px 38px -10px rgb(0 0 0 / 0.35)",
+                "purpose": "Task detail sheet, dialogs, dropdowns and popovers."
+            }
+        ],
+        "motion": [
+            {
+                "name": "ease-standard",
+                "value": "cubic-bezier(0.4, 0, 0.2, 1)",
+                "purpose": "Default easing for colour, border and shadow state transitions."
+            },
+            {
+                "name": "duration-state",
+                "value": "150ms",
+                "purpose": "Hover, focus and active feedback; fast enough to read as instant."
+            },
+            {
+                "name": "duration-overlay",
+                "value": "200ms",
+                "purpose": "Sheet, dialog and popover enter/exit; the only motion with visible travel."
+            }
+        ],
+        "breakpoints": [
+            { "name": "sm", "value": "640px" },
+            { "name": "md", "value": "768px" },
+            { "name": "lg", "value": "1024px" },
+            { "name": "xl", "value": "1280px" }
+        ]
+    },
+    "components": [
+        {
+            "name": "Primary Button",
+            "kind": "button",
+            "refersTo": "button-primary",
+            "description": "The single call to action on a surface: add, save, confirm. Indigo, 36px tall.",
+            "html": "<button class='ds-btn-primary' type='button'>Add task</button>",
+            "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 36px; padding: 0 16px; border: 0; border-radius: calc(var(--radius) - 2px); background: var(--primary); color: var(--primary-foreground); font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: 14px; font-weight: 500; line-height: 1; font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11'; white-space: nowrap; cursor: pointer; box-shadow: 0 1px 2px rgb(0 0 0 / 0.05); transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-btn-primary:hover { background: color-mix(in oklab, var(--primary) 90%, var(--background)); } .ds-btn-primary:focus-visible { outline: none; box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent); } .ds-btn-primary:active { background: color-mix(in oklab, var(--primary) 82%, var(--background)); }"
+        },
+        {
+            "name": "Outline Button",
+            "kind": "button",
+            "refersTo": "button-outline",
+            "description": "Secondary action: filter, view options, cancel. Hairline border on canvas, indigo wash on hover.",
+            "html": "<button class='ds-btn-outline' type='button'>More</button>",
+            "css": ".ds-btn-outline { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 36px; padding: 0 16px; border: 1px solid var(--border); border-radius: calc(var(--radius) - 2px); background: var(--background); color: var(--foreground); font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: 14px; font-weight: 500; line-height: 1; font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11'; white-space: nowrap; cursor: pointer; box-shadow: 0 1px 2px rgb(0 0 0 / 0.05); transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-btn-outline:hover { background: var(--accent); color: var(--accent-foreground); } .ds-btn-outline:focus-visible { outline: none; box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent); }"
+        },
+        {
+            "name": "Ghost Button",
+            "kind": "button",
+            "refersTo": "button-ghost",
+            "description": "Low-weight action inside rows and toolbars; borderless until hovered.",
+            "html": "<button class='ds-btn-ghost' type='button'>Clear filter</button>",
+            "css": ".ds-btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 32px; padding: 0 12px; border: 0; border-radius: calc(var(--radius) - 2px); background: transparent; color: var(--muted-foreground); font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: 14px; font-weight: 500; line-height: 1; font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11'; cursor: pointer; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-btn-ghost:hover { background: var(--accent); color: var(--accent-foreground); } .ds-btn-ghost:focus-visible { outline: none; box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent); }"
+        },
+        {
+            "name": "Text Input",
+            "kind": "input",
+            "refersTo": "input",
+            "description": "Field on canvas with a visible hairline that turns indigo on focus.",
+            "html": "<input class='ds-input' type='text' placeholder='Task title' aria-label='Task title' />",
+            "css": ".ds-input { height: 36px; width: 100%; padding: 0 12px; border: 1px solid var(--input); border-radius: calc(var(--radius) - 2px); background: var(--background); color: var(--foreground); font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: 14px; line-height: 1.4; font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11'; transition: border-color 150ms cubic-bezier(0.4, 0, 0.2, 1), box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-input::placeholder { color: var(--muted-foreground); } .ds-input:hover { border-color: color-mix(in oklab, var(--foreground) 25%, var(--input)); } .ds-input:focus-visible { outline: none; border-color: var(--ring); box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent); }"
+        },
+        {
+            "name": "Priority Chip",
+            "kind": "chip",
+            "refersTo": "priority-chip-high",
+            "description": "Read-only indicator of the priority ramp: low recedes, medium is calm, high warms, urgent blocks.",
+            "html": "<div class='ds-chip-row'><span class='ds-chip ds-chip-low'>Low</span><span class='ds-chip ds-chip-medium'>Medium</span><span class='ds-chip ds-chip-high'>High</span><span class='ds-chip ds-chip-urgent'>Urgent</span></div>",
+            "css": ".ds-chip-row { display: flex; flex-wrap: wrap; gap: 6px; } .ds-chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: calc(var(--radius) - 2px); font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: 11px; font-weight: 500; line-height: 1.4; letter-spacing: 0.02em; white-space: nowrap; font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11', 'tnum'; } .ds-chip-low { background: var(--priority-low); color: var(--priority-low-foreground); } .ds-chip-medium { background: var(--priority-medium); color: var(--priority-medium-foreground); } .ds-chip-high { background: var(--priority-high); color: var(--priority-high-foreground); } .ds-chip-urgent { background: var(--priority-urgent); color: var(--priority-urgent-foreground); }"
+        },
+        {
+            "name": "Quick-Add Bar",
+            "kind": "custom",
+            "refersTo": "quick-add-bar",
+            "description": "The signature capture surface: one line, a compact priority select, and a filled Add. Enter submits.",
+            "html": "<form class='ds-quickadd'><input class='ds-quickadd-input' type='text' placeholder='Add a quick task...' aria-label='Task title' /><div class='ds-quickadd-actions'><select class='ds-quickadd-select' aria-label='Task priority'><option>Medium</option></select><button class='ds-quickadd-submit' type='button'>+ Add</button></div></form>",
+            "css": ".ds-quickadd { display: flex; align-items: center; gap: 8px; padding: 12px; border: 1px solid var(--border); border-radius: calc(var(--radius) + 2px); background: var(--card); box-shadow: 0 1px 2px rgb(0 0 0 / 0.05); font-family: Inter, ui-sans-serif, system-ui, sans-serif; } .ds-quickadd-input { flex: 1; min-width: 0; height: 36px; padding: 0 12px; border: 1px solid var(--input); border-radius: calc(var(--radius) - 2px); background: var(--background); color: var(--foreground); font-size: 14px; font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11'; } .ds-quickadd-input::placeholder { color: var(--muted-foreground); } .ds-quickadd-input:focus-visible { outline: none; border-color: var(--ring); box-shadow: 0 0 0 2px color-mix(in oklab, var(--ring) 15%, transparent); } .ds-quickadd-actions { display: flex; align-items: center; gap: 8px; } .ds-quickadd-select { height: 36px; padding: 0 8px; border: 1px solid var(--input); border-radius: calc(var(--radius) - 2px); background: var(--card); color: var(--foreground); font-size: 12px; font-weight: 500; font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11'; cursor: pointer; } .ds-quickadd-submit { height: 36px; padding: 0 14px; border: 0; border-radius: calc(var(--radius) - 2px); background: var(--primary); color: var(--primary-foreground); font-size: 12px; font-weight: 500; letter-spacing: 0.02em; cursor: pointer; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-quickadd-submit:hover { background: color-mix(in oklab, var(--primary) 90%, var(--background)); }"
+        },
+        {
+            "name": "Task Row",
+            "kind": "custom",
+            "refersTo": "task-card",
+            "description": "The unit of every list: checkbox, title, then right-aligned priority, project dot, date and step count in tabular figures.",
+            "html": "<div class='ds-task'><span class='ds-task-box ds-task-box-done' role='img' aria-label='Done'><svg width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'><path d='M20 6 9 17l-5-5'/></svg></span><div class='ds-task-body'><p class='ds-task-title ds-task-title-done'>Ship the client milestone</p><p class='ds-task-meta'>Aurora launch · due Nov 28</p></div><div class='ds-task-trail'><span class='ds-chip ds-chip-high'>High</span><span class='ds-task-count'>2/5</span></div></div><div class='ds-task'><span class='ds-task-box'><svg width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'><path d='M20 6 9 17l-5-5'/></svg></span><div class='ds-task-body'><p class='ds-task-title'>Buy milk</p><p class='ds-task-meta'>Personal · no date</p></div><div class='ds-task-trail'><span class='ds-chip ds-chip-low'>Low</span><span class='ds-task-count'>—</span></div></div>",
+            "css": ".ds-task { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border: 1px solid var(--border); border-radius: calc(var(--radius) + 2px); background: var(--card); font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11'; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), border-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-task + .ds-task { margin-top: 8px; } .ds-task:hover { background: color-mix(in oklab, var(--muted) 55%, var(--card)); border-color: var(--muted-foreground); } .ds-task-box { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; flex: none; border: 1.5px solid color-mix(in oklab, var(--foreground) 25%, var(--card)); border-radius: 6px; color: transparent; background: var(--card); } .ds-task-box-done { border-color: var(--success); background: var(--success); color: var(--success-foreground); } .ds-task-body { min-width: 0; flex: 1; } .ds-task-title { margin: 0; font-size: 14px; font-weight: 500; line-height: 1.4; color: var(--foreground); } .ds-task-title-done { color: var(--muted-foreground); text-decoration: line-through; } .ds-task-meta { margin: 2px 0 0; font-size: 11px; line-height: 1.4; letter-spacing: 0.02em; color: var(--muted-foreground); font-variant-numeric: tabular-nums; } .ds-task-trail { display: flex; align-items: center; gap: 8px; flex: none; } .ds-task-count { font-size: 11px; font-weight: 500; letter-spacing: 0.02em; color: var(--muted-foreground); font-variant-numeric: tabular-nums; } .ds-chip { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: calc(var(--radius) - 2px); font-size: 11px; font-weight: 500; line-height: 1.4; letter-spacing: 0.02em; white-space: nowrap; font-variant-numeric: tabular-nums; } .ds-chip-low { background: var(--priority-low); color: var(--priority-low-foreground); } .ds-chip-high { background: var(--priority-high); color: var(--priority-high-foreground); }"
+        },
+        {
+            "name": "Sidebar Nav Item",
+            "kind": "nav",
+            "refersTo": "nav-item",
+            "description": "Active state is a tonal ground plus a 3px indigo rail on the left edge — never a solid indigo pill.",
+            "html": "<nav class='ds-nav' aria-label='Platform'><a class='ds-nav-item' href='#'><svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='7' height='7' rx='1'/><rect x='14' y='3' width='7' height='7' rx='1'/><rect x='3' y='14' width='7' height='7' rx='1'/><rect x='14' y='14' width='7' height='7' rx='1'/></svg><span>Dashboard</span></a><a class='ds-nav-item ds-nav-item-active' href='#' aria-current='page'><svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m3 11 18-5v12L3 14v-3z'/><path d='M11 6v13'/></svg><span>Tasks</span></a></nav>",
+            "css": ".ds-nav { display: flex; flex-direction: column; gap: 2px; width: 240px; padding: 8px; border-radius: calc(var(--radius)); background: var(--sidebar); font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11'; } .ds-nav-item { position: relative; display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: calc(var(--radius) - 2px); color: var(--sidebar-foreground); font-size: 14px; font-weight: 500; text-decoration: none; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-nav-item:hover { background: var(--sidebar-accent); color: var(--sidebar-accent-foreground); } .ds-nav-item:focus-visible { outline: none; box-shadow: 0 0 0 3px color-mix(in oklab, var(--sidebar-ring) 50%, transparent); } .ds-nav-item svg { flex: none; opacity: 0.75; } .ds-nav-item-active { background: var(--sidebar-accent); color: var(--sidebar-accent-foreground); } .ds-nav-item-active svg { opacity: 1; } .ds-nav-item-active::before { content: ''; position: absolute; left: 0; top: 6px; bottom: 6px; width: 3px; border-radius: 9999px; background: var(--sidebar-primary); }"
+        },
+        {
+            "name": "Page Panel",
+            "kind": "card",
+            "refersTo": "task-card",
+            "description": "The content surface: a card floating on the canvas, hairline border, 24px internal rhythm.",
+            "html": "<section class='ds-panel'><header class='ds-panel-head'><div><h1 class='ds-panel-title'>Tasks</h1><p class='ds-panel-sub'>24 open · 6 due this week</p></div><button class='ds-panel-action' type='button'>New task</button></header><p class='ds-panel-body'>Grouped by project, with the quick-add bar pinned above the list.</p></section>",
+            "css": ".ds-panel { padding: 24px; border: 1px solid var(--border); border-radius: calc(var(--radius) + 2px); background: var(--card); color: var(--card-foreground); box-shadow: 0 1px 2px rgb(0 0 0 / 0.05); font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11'; } .ds-panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--border); } .ds-panel-title { margin: 0; font-size: 24px; font-weight: 600; line-height: 1.25; letter-spacing: -0.015em; color: var(--foreground); } .ds-panel-sub { margin: 4px 0 0; font-size: 11px; font-weight: 500; line-height: 1.4; letter-spacing: 0.02em; color: var(--muted-foreground); font-variant-numeric: tabular-nums; } .ds-panel-body { margin: 16px 0 0; font-size: 14px; line-height: 1.55; color: var(--muted-foreground); max-width: 60ch; } .ds-panel-action { height: 32px; padding: 0 12px; border: 0; border-radius: calc(var(--radius) - 2px); background: var(--primary); color: var(--primary-foreground); font-size: 12px; font-weight: 500; letter-spacing: 0.02em; cursor: pointer; } .ds-panel-action:hover { background: color-mix(in oklab, var(--primary) 90%, var(--background)); }"
+        }
+    ],
+    "narrative": {
+        "northStar": "Modular Nodes",
+        "overview": "A single indigo tile snaps into a structure and the job is done. That is the whole system in one gesture: the mark, the quick-add bar, the Kanban card and the team matrix are the same three shapes at different scales. Redone has to feel like a sticky note when one person types a task on a phone, and like a project index when that same person delegates it to a team — without ever changing product or identity along the way. The visual register is Calm Precision. Nothing on screen is there to decorate: the canvas is a warm slate rather than pure white so an all-day window never glares, the structure is drawn in hairlines rather than shadows, and colour is a signal. Indigo means 'you can act here'. Amber, rose and emerald mean something about a task — high, blocking, finished — and appear nowhere else. A quiet screen is a working screen. Density is progressive and deliberate: the personal capture surface breathes, boards and team matrices tighten because comparison, not calm, is the job there.",
+        "keyCharacteristics": [
+            "Warm-slate canvas, white cards, hairline borders — structure comes from lines, not shadows.",
+            "One interactive colour (Electric Indigo); all other colour is semantic.",
+            "Inter with cv02–cv11 alternates; tabular numerals everywhere a number can change.",
+            "A geometric mark built on the same grid as the icon set it sits beside.",
+            "Progressive density: airy list, tight board, no separate enterprise mode."
+        ],
+        "rules": [
+            {
+                "name": "The One Channel Rule",
+                "body": "Indigo is the only interactive colour. If a surface is indigo, it is clickable, focused, or selected — nothing decorative may wear it. A screen with two unrelated indigo fills has a bug.",
+                "section": "colors"
+            },
+            {
+                "name": "The Reserved Meaning Rule",
+                "body": "Amber, rose and emerald are never used for decoration, emphasis, or branding. They appear only where the data carries that meaning: high priority, urgent/overdue, done.",
+                "section": "colors"
+            },
+            {
+                "name": "The Recede Rule",
+                "body": "Low priority must be quieter than body text, not brighter than it. If a low-priority chip pulls the eye before the task title, the ramp is wrong.",
+                "section": "colors"
+            },
+            {
+                "name": "The Tabular Figures Rule",
+                "body": "Any number that updates in place — step counters, badge counts, percentages, due dates — carries tabular-nums. Lists and Kanban headers must not shift horizontally when a count changes.",
+                "section": "typography"
+            },
+            {
+                "name": "The 11px Floor Rule",
+                "body": "Nothing renders below 11px, at any breakpoint, in any mode. If a label does not fit at 11px, shorten the label.",
+                "section": "typography"
+            },
+            {
+                "name": "The Hairline Rule",
+                "body": "Structure is drawn with 1px hairline borders. No card may be identified by a shadow alone, and no element may carry a coloured left border thicker than 1px — status is a dot, a bar, or a chip, never a stripe.",
+                "section": "elevation"
+            },
+            {
+                "name": "The Flat-At-Rest Rule",
+                "body": "Surfaces are flat until something happens to them. Hover shifts a fill by one tonal step; it does not lift, scale, or glow.",
+                "section": "elevation"
+            }
+        ],
+        "dos": [
+            "Do keep the canvas a step below the surface in both modes, and draw structure with 1px hairline borders.",
+            "Do reserve indigo for interaction and let every other hue carry meaning.",
+            "Do apply tabular-nums to any figure that updates in place — counters, percentages, dates, badge counts.",
+            "Do set 11px as the minimum type size and 14px as the default body size.",
+            "Do tighten to p-3 / gap-2 on boards and matrices, and keep p-4 / gap-3 on personal lists.",
+            "Do verify both themes at 390px, 768px and 1440px before calling a surface done; every wrapper carries w-full min-w-0.",
+            "Do keep the mark monochrome plus one indigo tile, drawn on the same grid as lucide icons."
+        ],
+        "donts": [
+            "Don't introduce a second brand or accent colour, a gradient, or a tinted section background.",
+            "Don't use amber, rose or emerald for decoration, emphasis, or success messaging that isn't literal completion.",
+            "Don't build enterprise density as a separate mode — density changes with the surface's job, not with the customer's size.",
+            "Don't use solid indigo pills for selected tabs or view switchers; selection is a card-white segment on a muted track or an indigo wash.",
+            "Don't mark status with a coloured left border, a tinted column, or a fill behind a whole row.",
+            "Don't set type below 11px, stretch a card shadow, or let a card be outlined by shadow alone.",
+            "Don't put the level of nesting that produces a card inside a card inside a card; two levels of surface is the limit."
+        ]
+    }
+}

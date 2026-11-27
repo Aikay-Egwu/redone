@@ -1,0 +1,6 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Tuned for 16px: one node, one check. The full mark lives at 64px and up. -->
+  <rect x="1" y="1" width="30" height="30" rx="7.5" fill="#18181B"/>
+  <rect x="7" y="7" width="14" height="14" rx="4" fill="#6366F1"/>
+  <path d="M10.9 14.4L13.6 17.2L18.6 11.9" stroke="#FFFFFF" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
