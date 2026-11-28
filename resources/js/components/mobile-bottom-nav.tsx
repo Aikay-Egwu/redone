@@ -8,6 +8,7 @@ import {
     type LucideIcon,
 } from 'lucide-react';
 import { type FormEvent, useState } from 'react';
+import TaskScheduleControls from '@/components/Tasks/TaskScheduleControls';
 import { Button } from '@/components/ui/button';
 import {
     Dialog,
@@ -18,6 +19,7 @@ import {
     DialogTitle,
 } from '@/components/ui/dialog';
 import { useCurrentUrl } from '@/hooks/use-current-url';
+import { toUtcIso } from '@/lib/tasks';
 import { cn } from '@/lib/utils';
 import { dashboard } from '@/routes';
 import { edit } from '@/routes/profile';
@@ -116,11 +118,24 @@ function NewTaskDialog({
     open: boolean;
     onOpenChange: (open: boolean) => void;
 }) {
-    const { data, setData, post, processing, errors, reset, clearErrors } =
-        useForm<{ title: string; priority: TaskPriority }>({
+    const { data, setData, post, processing, errors, reset, clearErrors, transform } =
+        useForm<{
+            title: string;
+            priority: TaskPriority;
+            expected_date: string;
+            recurrence_rule: string;
+        }>({
             title: '',
             priority: 'medium',
+            expected_date: '',
+            recurrence_rule: '',
         });
+
+    transform((current) => ({
+        ...current,
+        expected_date: toUtcIso(current.expected_date),
+        recurrence_rule: current.recurrence_rule.trim() || null,
+    }));
 
     const handleOpenChange = (next: boolean) => {
         if (!next) {
@@ -150,8 +165,8 @@ function NewTaskDialog({
                 <DialogHeader>
                     <DialogTitle>New task</DialogTitle>
                     <DialogDescription>
-                        Capture it now — open the task later to add a project,
-                        dates or steps.
+                        Capture it now — add a date or repeat, then open the
+                        task later for projects and steps.
                     </DialogDescription>
                 </DialogHeader>
 
@@ -208,6 +223,20 @@ function NewTaskDialog({
                                 </option>
                             ))}
                         </select>
+                    </div>
+
+                    <div className="border-t border-border pt-3">
+                        <TaskScheduleControls
+                            key={String(open)}
+                            expectedDate={data.expected_date}
+                            recurrenceRule={data.recurrence_rule}
+                            onChange={(patch) =>
+                                setData((current) => ({
+                                    ...current,
+                                    ...patch,
+                                }))
+                            }
+                        />
                     </div>
 
                     <DialogFooter className="gap-2 sm:justify-end">

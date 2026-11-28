@@ -23,6 +23,28 @@ use Inertia\Response;
 class ProjectController extends Controller
 {
     /**
+     * List every project the authenticated user can reach, with its
+     * organisation and task progress.
+     */
+    public function index(Request $request): Response
+    {
+        $projects = Project::query()
+            ->visibleTo($request->user())
+            ->with('organisation:id,name')
+            ->withCount(['tasks', 'teams'])
+            ->orderBy('name')
+            ->get()
+            ->map(fn (Project $project): array => [
+                ...$project->toArray(),
+                'progress' => ProgressRollup::forProject($project->id),
+            ]);
+
+        return Inertia::render('Projects/Index', [
+            'projects' => $projects,
+        ]);
+    }
+
+    /**
      * Show a project with its teams, members and tasks.
      */
     public function show(Request $request, Project $project): Response

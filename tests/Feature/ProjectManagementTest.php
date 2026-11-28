@@ -56,6 +56,27 @@ test('the organisation page flags which projects the viewer can manage', functio
             ->where('organisation.projects.0.can_manage', false));
 });
 
+test('the projects index lists only projects the viewer can reach', function () {
+    ['member' => $member, 'project' => $project, 'organisation' => $organisation] = organisationWithManagedProject();
+
+    $outsider = User::factory()->create();
+
+    Project::factory()->standalone()->create([
+        'created_by' => $outsider->id,
+        'name' => 'Private ledger',
+    ]);
+
+    $this->actingAs($member)
+        ->get(route('projects.index'))
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->component('Projects/Index')
+            ->has('projects', 1)
+            ->where('projects.0.id', $project->id)
+            ->where('projects.0.organisation.name', $organisation->name)
+            ->where('projects.0.progress.percent', 0));
+});
+
 test('a project can be edited from the organisation', function () {
     ['owner' => $owner, 'project' => $project] = organisationWithManagedProject();
 

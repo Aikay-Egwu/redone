@@ -180,7 +180,9 @@ export default function TaskDetailSheet({
             });
         } else {
             reset();
-            setCustomRepeat(false);
+
+            const rule = draft?.recurrence_rule ?? '';
+            setCustomRepeat(rule !== '' && !isPresetRule(rule));
             setData({
                 title: draft?.title ?? '',
                 notes: '',
@@ -190,7 +192,7 @@ export default function TaskDetailSheet({
                 team_id: draft?.team_id ?? '',
                 expected_date: draft?.expected_date ?? '',
                 reminder_at: '',
-                recurrence_rule: '',
+                recurrence_rule: rule,
                 steps: [],
             });
         }

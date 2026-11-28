@@ -148,6 +148,7 @@ export interface TaskDraft {
     priority: TaskPriority;
     status?: TaskStatus;
     expected_date?: string;
+    recurrence_rule?: string;
     project_id?: number | null;
     team_id?: number | null;
 }

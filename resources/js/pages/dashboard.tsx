@@ -183,6 +183,7 @@ function StatCard({
     icon,
     iconClass,
     footer,
+    href,
 }: {
     label: string;
     value: ReactNode;
@@ -190,9 +191,13 @@ function StatCard({
     icon: ReactNode;
     iconClass: string;
     footer?: ReactNode;
+    href: string;
 }) {
     return (
-        <div className="rounded-xl border border-border bg-card p-5">
+        <Link
+            href={href}
+            className="block rounded-xl border border-border bg-card p-5 transition hover:border-primary/40 hover:shadow-sm focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:outline-none"
+        >
             <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
                     <p className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
@@ -216,7 +221,7 @@ function StatCard({
                 {hint}
             </p>
             {footer && <div className="mt-3">{footer}</div>}
-        </div>
+        </Link>
     );
 }
 
@@ -228,14 +233,19 @@ function FocusCard({
     value,
     icon,
     className,
+    href,
 }: {
     label: string;
     value: number;
     icon: ReactNode;
     className: string;
+    href: string;
 }) {
     return (
-        <div className="flex items-center gap-3 rounded-xl border border-border bg-card px-4 py-3">
+        <Link
+            href={href}
+            className="flex items-center gap-3 rounded-xl border border-border bg-card px-4 py-3 transition hover:border-primary/40 hover:shadow-sm focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:outline-none"
+        >
             <span
                 className={cn(
                     'flex h-8 w-8 items-center justify-center rounded-lg',
@@ -250,7 +260,7 @@ function FocusCard({
                 </p>
                 <p className="mt-1 text-xs text-muted-foreground">{label}</p>
             </div>
-        </div>
+        </Link>
     );
 }
 
@@ -470,6 +480,7 @@ export default function Dashboard({
                         hint={`${tasks.total} in total · ${tasks.assigned_to_me} assigned to you`}
                         icon={<ListTodo className="h-4 w-4" />}
                         iconClass="bg-muted text-muted-foreground"
+                        href="/tasks"
                         footer={
                             <ProgressBar
                                 value={tasks.completion_rate}
@@ -483,6 +494,7 @@ export default function Dashboard({
                         hint={`${stats.teams.total} ${stats.teams.total === 1 ? 'team' : 'teams'} you belong to`}
                         icon={<FolderKanban className="h-4 w-4" />}
                         iconClass="bg-priority-medium text-priority-medium-foreground"
+                        href="/projects"
                     />
                     <StatCard
                         label="Organisations"
@@ -496,6 +508,7 @@ export default function Dashboard({
                         }
                         icon={<Building2 className="h-4 w-4" />}
                         iconClass="bg-workspace-violet/15 text-workspace-violet"
+                        href="/organisations"
                     />
                     <StatCard
                         label="Completion rate"
@@ -503,6 +516,7 @@ export default function Dashboard({
                         hint={`${tasks.completed} of ${tasks.total} tasks completed`}
                         icon={<TrendingUp className="h-4 w-4" />}
                         iconClass="bg-success-surface text-success"
+                        href="/tasks/completed"
                         footer={
                             <ProgressBar
                                 value={tasks.completion_rate}
@@ -519,18 +533,21 @@ export default function Dashboard({
                         value={tasks.overdue}
                         icon={<AlertTriangle className="h-4 w-4" />}
                         className="bg-priority-urgent text-priority-urgent-foreground"
+                        href="/tasks?due=overdue"
                     />
                     <FocusCard
                         label="Due today"
                         value={tasks.due_today}
                         icon={<CalendarClock className="h-4 w-4" />}
                         className="bg-priority-high text-priority-high-foreground"
+                        href="/tasks?due=today"
                     />
                     <FocusCard
                         label="Completed this week"
                         value={tasks.completed_this_week}
                         icon={<CheckCircle2 className="h-4 w-4" />}
                         className="bg-success-surface text-success"
+                        href="/tasks/completed"
                     />
                 </div>
 

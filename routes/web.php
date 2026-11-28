@@ -72,7 +72,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('/organisations/{organisation}/webhooks/{webhook}/test', [WebhookController::class, 'test'])->name('organisations.webhooks.test');
 
     // Projects & teams
-    Route::resource('projects', ProjectController::class)->only(['show', 'store', 'update', 'destroy']);
+    Route::resource('projects', ProjectController::class)->only(['index', 'show', 'store', 'update', 'destroy']);
     Route::post('/projects/{project}/teams', [TeamController::class, 'store'])->name('projects.teams.store');
     Route::post('/teams/{team}/members', [TeamController::class, 'upsertMember'])->name('teams.members.upsert');
     Route::delete('/teams/{team}/members/{user}', [TeamController::class, 'removeMember'])->name('teams.members.remove');
