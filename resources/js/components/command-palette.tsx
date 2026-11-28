@@ -101,7 +101,6 @@ export default function CommandPalette() {
             { title: trimmed, priority: 'medium' },
             {
                 preserveScroll: true,
-                onSuccess: () => toast.success(`Task created: ${trimmed}`),
                 onError: (errors) =>
                     toast.error(
                         Object.values(errors)[0] ??

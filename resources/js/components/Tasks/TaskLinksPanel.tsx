@@ -52,7 +52,6 @@ export default function TaskLinksPanel({
                 onSuccess: () => {
                     setSubtaskTitle('');
                     refresh();
-                    toast.success('Subtask created');
                 },
                 onError: (errors) =>
                     toast.error(

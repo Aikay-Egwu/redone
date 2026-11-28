@@ -142,6 +142,11 @@ class TaskController extends Controller
     {
         $createTask->execute($request->user(), $request->validated());
 
+        Inertia::flash('toast', [
+            'type' => 'success',
+            'message' => $request->filled('parent_id') ? __('Subtask added.') : __('Task added.'),
+        ]);
+
         return back();
     }
 
@@ -150,7 +155,16 @@ class TaskController extends Controller
      */
     public function update(UpdateTaskRequest $request, Task $task, UpdateTaskAction $updateTask): RedirectResponse
     {
-        $updateTask->execute($request->user(), $task, $request->validated());
+        $wasDone = $task->status === 'done';
+
+        $updated = $updateTask->execute($request->user(), $task, $request->validated());
+
+        Inertia::flash('toast', [
+            'type' => 'success',
+            'message' => ! $wasDone && $updated->status === 'done'
+                ? __('Task completed.')
+                : __('Task updated.'),
+        ]);
 
         return back();
     }
@@ -167,7 +181,13 @@ class TaskController extends Controller
             'position' => ['required', 'integer', 'min:0', 'max:1000000000'],
         ]);
 
-        $updateTask->execute($request->user(), $task, $validated);
+        $wasDone = $task->status === 'done';
+
+        $updated = $updateTask->execute($request->user(), $task, $validated);
+
+        if (! $wasDone && $updated->status === 'done') {
+            Inertia::flash('toast', ['type' => 'success', 'message' => __('Task completed.')]);
+        }
 
         return back();
     }
@@ -180,6 +200,8 @@ class TaskController extends Controller
         $this->authorize('delete', $task);
 
         $task->delete();
+
+        Inertia::flash('toast', ['type' => 'success', 'message' => __('Task deleted.')]);
 
         return back();
     }

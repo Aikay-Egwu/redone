@@ -68,6 +68,8 @@ class ProjectController extends Controller
     {
         $project = $createProject->execute($request->user(), $request->validated());
 
+        Inertia::flash('toast', ['type' => 'success', 'message' => __('Project added.')]);
+
         return redirect()->route('projects.show', $project);
     }
 
@@ -77,6 +79,8 @@ class ProjectController extends Controller
     public function update(UpdateProjectRequest $request, Project $project): RedirectResponse
     {
         $project->update($request->validated());
+
+        Inertia::flash('toast', ['type' => 'success', 'message' => __('Project updated.')]);
 
         return back();
     }
@@ -92,6 +96,8 @@ class ProjectController extends Controller
         $organisationId = $project->organisation_id;
 
         $deleteProject->execute($project);
+
+        Inertia::flash('toast', ['type' => 'success', 'message' => __('Project deleted.')]);
 
         return $organisationId !== null
             ? redirect()->route('organisations.show', $organisationId)

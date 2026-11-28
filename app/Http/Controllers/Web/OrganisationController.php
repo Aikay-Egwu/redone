@@ -70,6 +70,8 @@ class OrganisationController extends Controller
     {
         $organisation = $createOrganisation->execute($request->user(), $request->validated());
 
+        Inertia::flash('toast', ['type' => 'success', 'message' => __('Organisation created.')]);
+
         return redirect()->route('organisations.show', $organisation);
     }
 }
